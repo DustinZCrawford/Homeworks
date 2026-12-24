@@ -2,6 +2,8 @@
 
 Homework from IT 301 at James Madison University, mainly HW6 on the DOM, arrays and objects.
 
+**Live site:** [dustinzcrawford.github.io/Homeworks](https://dustinzcrawford.github.io/Homeworks/)
+
 ## Contents
 
 | File | What it does |
@@ -18,6 +20,6 @@ HTML, CSS and JavaScript, plus one line of Python.
 
 ## Run it
 
-Open `index.html` in a browser and follow the links. For the Python file, run `python main.py`.
+Visit the live site above, or download the repository and open `index.html` in a browser. For the Python file, run `python main.py`.
 
 `arrays_and_objects.html` prints its results to the browser console (F12).

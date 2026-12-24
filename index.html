@@ -3,18 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT301 Labs and Projects</title>
+    <title>HW6: DOM, Arrays and Objects | Dustin Crawford</title>
+    <meta name="description" content="Dustin Crawford's JavaScript homework from IT 301 at James Madison University.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #12283d;
+            --ridge: #2b5c86;
+            --haze: #a9c6da;
+            --sky: #e4eef4;
+            --soft: #47596a;
+            --game: #1c1c1c;
+            --orange: #ffa500;
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+
+        body {
+            font-family: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.5;
+            color: var(--ink);
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 56px 24px 40px;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 6.5vw, 4rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            max-width: 14ch;
+        }
+        header p { margin-top: 16px; font-size: 1.2rem; color: var(--soft); }
+
+        a { color: var(--ridge); text-underline-offset: 3px; }
+        a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+        ul { list-style: none; padding: 0; }
+
+        .work {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 32px;
+            margin: 48px 0 64px;
+        }
+        .work > li { position: relative; }
+
+        /* The preview at the top of each assignment */
+        .preview { height: 270px; padding: 24px 28px; }
+        .work > li:hover .preview { outline: 4px solid var(--haze); }
+
+        h2 { margin-top: 18px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; }
+        h2 a { color: var(--ink); text-decoration: none; }
+        h2 a::after { content: ""; position: absolute; inset: 0; }
+        .work > li:hover h2 a { text-decoration: underline; }
+        .work p { margin-top: 6px; color: var(--soft); max-width: 46ch; }
+
+        /* Math Fun, in the game's own colors */
+        .game {
+            background: var(--game);
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3em;
+            font-size: clamp(2.6rem, 6vw, 3.9rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+        }
+        .answer {
+            display: inline-block;
+            width: 1.5em;
+            border-radius: 6px;
+            background: #2a2a2a;
+            border: 2px solid #666;
+            color: white;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        /* GPAs worked out in question 3 */
+        .grades {
+            background: var(--sky);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .grades li {
+            display: grid;
+            grid-template-columns: 4em 1fr 3em;
+            gap: 12px;
+            align-items: center;
+        }
+        .grades li span:last-child { font-variant-numeric: tabular-nums; }
+        .track { height: 16px; background: white; }
+        .bar { display: block; height: 100%; background: var(--ridge); }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--haze);
+        }
+        footer li { display: inline-block; }
+        footer li + li { margin-left: 24px; }
+
+        @media (max-width: 700px) {
+            body { padding-top: 40px; }
+            .work { grid-template-columns: 1fr; margin-top: 36px; }
+            .preview { height: 230px; padding: 20px; }
+            footer li { display: block; }
+            footer li + li { margin: 8px 0 0; }
+        }
+    </style>
 </head>
 <body>
-    <h2>HW6: DOM, Arrays and Objects</h2>
-    <ul>
-        <li>
-            <a href="MyFirstjsGame.html">MyFirstjsGame.html</a>
-        </li>
-        <li>
-            <a href="arrays_and_objects.html">arrays_and_objects.html</a>
-        </li>
-    </ul>
-    
+    <header>
+        <h1>HW6: DOM, Arrays and Objects</h1>
+        <p>JavaScript homework from IT 301 at James Madison University.</p>
+    </header>
+
+    <main>
+        <ul class="work">
+            <li>
+                <div class="preview game" aria-hidden="true">47 + 36 = <span class="answer">?</span></div>
+                <h2><a href="MyFirstjsGame.html">Math Fun</a></h2>
+                <p>An addition game. Generate a problem, type your answer and keep score.</p>
+            </li>
+            <li>
+                <ul class="preview grades" aria-hidden="true">
+            <li><span>Amina</span><span class="track"><span class="bar" style="width: 85.75%"></span></span><span>85.75</span></li>
+            <li><span>Carlos</span><span class="track"><span class="bar" style="width: 88.75%"></span></span><span>88.75</span></li>
+            <li><span>Li Wei</span><span class="track"><span class="bar" style="width: 78.75%"></span></span><span>78.75</span></li>
+            <li><span>Fatima</span><span class="track"><span class="bar" style="width: 89.75%"></span></span><span>89.75</span></li>
+            <li><span>John</span><span class="track"><span class="bar" style="width: 65.75%"></span></span><span>65.75</span></li>
+            <li><span>Sofia</span><span class="track"><span class="bar" style="width: 89.25%"></span></span><span>89.25</span></li>
+                </ul>
+                <h2><a href="arrays_and_objects.html">Arrays and objects</a></h2>
+                <p>Works out student GPAs and course averages. The page looks blank because the results print to the browser console (F12).</p>
+            </li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>Dustin Crawford</p>
+        <ul>
+            <li><a href="https://dustinzcrawford.github.io/Lab1-Labs-and-projects-website/">See all my IT 301 labs</a></li>
+            <li><a href="https://github.com/DustinZCrawford/Homeworks">View this code on GitHub</a></li>
+        </ul>
+    </footer>
 </body>
 </html>
